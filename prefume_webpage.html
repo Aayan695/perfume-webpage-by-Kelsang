@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Drops</title>
+<style>
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Arial',sans-serif; }
+
+/* Background Image */
+body {
+  background: url('https://do84cgvgcm805.cloudfront.net/article/585/1200/e2517ddf9da9da6c759704f24162a0fbbe5145e792fd61ee7278902dfb173338.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color:#fff;
+  line-height:1.6;
+  position: relative;
+}
+
+/* Dark overlay for readability */
+body::before {
+  content:"";
+  position: fixed;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.5);
+  z-index: -1;
+}
+
+/* Navbar */
+nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 50px;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.1);
+  position: sticky;
+  top:0;
+  z-index:1000;
+  border-radius:10px;
+}
+nav .logo { font-size:26px; font-weight:bold; color:#ffd700; }
+nav ul { display:flex; list-style:none; }
+nav ul li { margin-left:30px; font-weight:bold; }
+nav ul li a { color:#fff; transition:0.3s; }
+nav ul li a:hover { color:#ffd700; }
+
+/* Hero Section */
+.hero {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:150px 20px;
+}
+.hero h1 {
+  font-size:48px; 
+  margin-bottom:20px; 
+  text-shadow: 0 0 20px rgba(255,215,0,0.8);
+}
+.hero p { font-size:20px; margin-bottom:30px; }
+.hero button {
+  padding:15px 35px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(45deg,#ffd700,#ff8c00);
+  color:#000;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.hero button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(255,215,0,0.7);
+}
+
+/* Featured Perfumes */
+.section {
+  padding:80px 20px;
+  text-align:center;
+}
+.section h2 { font-size:36px; margin-bottom:40px; color:#ffd700; text-shadow: 0 0 10px #000; }
+
+.perfumes {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:30px;
+}
+.perfume-card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  padding:20px;
+  border-radius:20px;
+  width:250px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  transition: 0.3s;
+}
+.perfume-card:hover {
+  transform: scale(1.05);
+  box-shadow:0 15px 40px rgba(255,215,0,0.6);
+}
+.perfume-card img {
+  width:100%;
+  border-radius:15px;
+  margin-bottom:15px;
+}
+.perfume-card h3 { margin-bottom:10px; color:#ffd700; }
+.perfume-card p { font-size:14px; color:#eee; }
+
+/* About Section */
+.about {
+  padding:80px 20px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:40px;
+}
+.about img { width:400px; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.5); }
+.about div { max-width:500px; text-align:left; }
+.about h2 { color:#ffd700; margin-bottom:20px; }
+
+/* Contact Section */
+.contact {
+  padding:80px 20px;
+  text-align:center;
+}
+.contact h2 { margin-bottom:40px; font-size:36px; color:#ffd700; text-shadow:0 0 10px #000; }
+.contact form {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+  max-width:500px;
+  margin:0 auto;
+}
+.contact input, .contact textarea {
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+  resize:none;
+  background: rgba(255,255,255,0.2);
+  color:#fff;
+}
+.contact input::placeholder, .contact textarea::placeholder {
+  color:#eee;
+}
+.contact button {
+  padding:15px 30px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(45deg,#ffd700,#ff8c00);
+  color:#000;
+  cursor:pointer;
+  transition:0.3s;
+}
+.contact button:hover {
+  transform: scale(1.05);
+  box-shadow:0 8px 20px rgba(255,215,0,0.7);
+}
+
+/* Footer */
+footer {
+  padding:30px 20px;
+  text-align:center;
+  background: rgba(0,0,0,0.3);
+  color:#ffd700;
+  margin-top:40px;
+  border-radius:10px;
+}
+
+/* Responsive */
+@media(max-width:900px){
+  .about { flex-direction:column; }
+}
+@media(max-width:600px){
+  nav{ flex-direction:column; gap:15px; }
+}
+.logo {
+  display: flex;
+  align-items: center;
+  font-family: 'Georgia', serif; /* elegant font */
+  font-size: 26px;
+  font-weight: bold;
+  color: #ffd700; /* gold color */
+}
+
+.droplet {
+  width: 20px;
+  height: 30px;
+  background: linear-gradient(145deg, #ffd700, #ffcc33);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; /* droplet shape */
+  margin-right: 10px;
+  position: relative;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.droplet::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 4px;
+  height: 8px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 50%;
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">
+    <div class="droplet"></div>
+    <span>Premium Drops</span>
+  </div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#perfumes">Perfumes</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+<h1>Luxury Scents, Timeless Elegance</h1>
+<p>Experience our finest perfumes curated for your style.</p>
+<button>Shop Now</button>
+</section>
+
+<!-- Featured Perfumes -->
+<section class="section" id="perfumes">
+<h2>Our Perfumes</h2>
+<div class="perfumes">
+<div class="perfume-card">
+<img src="https://uk.afnan.com/cdn/shop/files/Untitled_design_57_3ea5e5eb-9eb7-4632-8951-b351ba749d15.png?v=1731326429&width=1080" alt="Perfume 1">
+<h3>9 PM Rebel</h3>
+<a href="https://www.wikiparfum.com/en/fragrances/9pm" target="_blank">click here</a>
+<p>A delicate rose scent for elegance and grace.</p>
+</div>
+<div class="perfume-card">
+<img src="https://www.chanel.com/puls-img/1725884452675-onelandingpagemajorpushmobile1500x1600pxhcjpg_3200x3000.jpg" alt="Perfume 2">
+<h3>Bleu de Chanel</h3>
+<a href="https://en.wikipedia.org/wiki/Bleu_de_Chanel" target="_blank">click here</a>
+<p>Fresh and calming, inspired by the sea.</p>
+</div>
+<div class="perfume-card">
+<img src="https://tse2.mm.bing.net/th/id/OIP.1We1d-XUOj5U7W6uXoSTfgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Perfume 3">
+<h3>Roja Parfums</h3>
+<a href="https://www.wikiparfum.com/en/brands/roja" target="_blank">click here</a>
+<p>Mysterious and luxurious scent for special nights.</p>
+</div>
+</div>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+<img src="https://img.freepik.com/premium-vector/perfume-logo-vector-icon-illustration-design-logo-lifestyle-perfume-shop-brand-company_611015-3787.jpg?semt=ais_hybrid&w=740&q=80" alt="About Perfume">
+<div>
+<h2>About Our Brand</h2>
+<p>Premium Drops is dedicated to crafting exquisite fragrances that reflect your personality and style. Each scent is designed with precision, elegance, and luxury.</p>
+</div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+<h2>Contact Us</h2>
+<form action="submit.php">
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Email Address" required>
+<textarea rows="5" placeholder="Your Message" required></textarea>
+<button type="submit">Send Message</button>
+</form>
+</section>
+
+<!-- Footer -->
+<footer>
+&copy; 2026 Aurum Scents. All Rights Reserved.
+</footer>
+
+</body>
+</html>
